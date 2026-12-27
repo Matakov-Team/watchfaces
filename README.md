@@ -23,7 +23,7 @@ python3 -m http.server 8787 --directory app
 
 ## Деплой
 
-При каждом `git push` в `main` GitHub Actions автоматически синхронизирует `app/`, `nginx.conf` и `docker-compose.yml` на сервер и обновляет контейнер `nginx`.
+Репозиторий подключён к серверу напрямую через автодеплой по `git push` в ветку `main` (без GitHub Actions).
 
 ---
 

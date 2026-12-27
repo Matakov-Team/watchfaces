@@ -1,7 +1,6 @@
 services:
   watchfaces:
     image: mirror.gcr.io/library/nginx:alpine
-    container_name: matakov-watchfaces
     restart: unless-stopped
     volumes:
       - ./app:/usr/share/nginx/html:ro
