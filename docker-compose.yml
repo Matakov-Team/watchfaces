@@ -1,0 +1,39 @@
+services:
+  watchfaces:
+    image: mirror.gcr.io/library/nginx:alpine
+    container_name: matakov-watchfaces
+    restart: unless-stopped
+    volumes:
+      - ./app:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - dokploy-network
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=dokploy-network"
+      - "traefik.http.middlewares.watchfaces-slash.redirectregex.regex=^https://matakov\\.com/watchfaces$$"
+      - "traefik.http.middlewares.watchfaces-slash.redirectregex.replacement=https://matakov.com/watchfaces/"
+      - "traefik.http.middlewares.watchfaces-slash.redirectregex.permanent=true"
+      - "traefik.http.routers.watchfaces-bare.entrypoints=websecure"
+      - "traefik.http.routers.watchfaces-bare.rule=Host(`matakov.com`) && Path(`/watchfaces`)"
+      - "traefik.http.routers.watchfaces-bare.middlewares=watchfaces-slash"
+      - "traefik.http.routers.watchfaces-bare.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.watchfaces-bare.service=watchfaces-svc"
+      - "traefik.http.routers.watchfaces-web.entrypoints=web"
+      - "traefik.http.routers.watchfaces-web.rule=Host(`matakov.com`) && PathPrefix(`/watchfaces`)"
+      - "traefik.http.routers.watchfaces-web.middlewares=redirect-to-https@file"
+      - "traefik.http.routers.watchfaces-web.service=watchfaces-svc"
+      - "traefik.http.routers.watchfaces-websecure.entrypoints=websecure"
+      - "traefik.http.routers.watchfaces-websecure.rule=Host(`matakov.com`) && PathPrefix(`/watchfaces/`)"
+      - "traefik.http.routers.watchfaces-websecure.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.watchfaces-websecure.service=watchfaces-svc"
+      - "traefik.http.services.watchfaces-svc.loadbalancer.server.port=80"
+
+networks:
+  dokploy-network:
+    external: true

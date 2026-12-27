@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Циферблаты для Apple Watch Ultra 3 — МТКВ</title>
+<meta name="description" content="Бесплатная коллекция из 93 фотореалистичных макро-циферблатов для Apple Watch Ultra 3 от команды МТКВ: OLED 45/55, швейцарская механика, ретро-электроника 80-х, sci-fi, космос и редкие материалы.">
+<meta property="og:title" content="93 циферблата для Apple Watch Ultra 3 — МТКВ">
+<meta property="og:description" content="Макро-циферблаты для Apple Watch Ultra 3 от команды МТКВ: OLED 45/55 с женевскими полосами, механика, ретро-кварц 80-х, космос и редкие материалы.">
+<meta property="og:image" content="https://matakov.com/watchfaces/img/oled-arc-tourbillon.jpg">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#cbc5bb,#2a2724);--bg-bar:light-dark(#cbc5bbf0,#2a2724f0);--card:light-dark(#d8d3ca,#36322e);--ink:light-dark(#171513,#f3efe8);--soft:light-dark(#4b4640,#bfb8ad);--chip:light-dark(#ddd8cf,#413d37);--go:#e8490f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--go);text-underline-offset:3px}
+a:hover{color:var(--go)}
+main{max-width:1140px;margin:auto;padding:0 16px 124px;display:grid;gap:16px}
+h1{font-size:20px;line-height:1.1;font-weight:600;margin:0;text-align:center}
+h2{font-size:15px;font-weight:600;margin:0 0 8px}
+p{margin:0;color:var(--soft);max-width:62ch}
+
+.brand-top{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;color:var(--soft)}
+.brand-top a{font-weight:600;text-decoration:none}
+.brand-top a:hover{text-decoration:underline}
+
+/* Sticky header & realistic Apple Watch Ultra 3 (Natural Titanium) */
+#left{position:sticky;top:0;z-index:20;background:var(--bg-bar);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+ margin:0 -16px;padding:10px 16px 10px;border-bottom:1px solid #0001;display:grid;justify-items:center;gap:6px}
+.subline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;font-size:12px;color:var(--soft)}
+.mini-btn{font:inherit;font-size:12px;min-height:28px;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--ink);border:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.mini-btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rdot{width:7px;height:7px;border-radius:50%;background:#ff3b30;box-shadow:0 0 6px #ff3b30;display:inline-block}
+
+.u-stage{position:relative;padding:9px 18px;display:grid;place-items:center;perspective:720px}
+.u-rig{position:relative;display:grid;place-items:center;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out}
+.u-lug{position:absolute;left:50%;transform:translateX(-50%);width:54%;height:14px;z-index:0;
+ background:linear-gradient(90deg,#7c766d,#b6afa3 18%,#d6cfc5 48%,#aba499 82%,#756f66);
+ box-shadow:inset 0 1px 1px #fff5,inset 0 -2px 3px #0006,0 4px 10px #0004}
+.u-lug.top{top:-9px;border-radius:7px 7px 2px 2px}
+.u-lug.bot{bottom:-9px;border-radius:2px 2px 7px 7px}
+
+.u-case{position:relative;z-index:1;width:min(36vw,152px);padding:7.5px;border-radius:28.5%/24%;
+ background:linear-gradient(145deg,#dbd4ca 0%,#bfb8ad 26%,#9c958a 58%,#837c72 82%,#b4ada2 100%);
+ box-shadow:inset 0 1.5px 1.5px #fff8,inset 0 -2px 3px #0006,0 0 0 1px #6a645b,0 14px 28px -4px #0006,0 4px 10px #0004}
+.u-bezel{position:relative;padding:5px;border-radius:26.5%/22%;background:#090909;
+ box-shadow:0 0 0 1.5px #d4cdc3,0 0 0 2.5px #6f6960,inset 0 0 0 1px #222}
+.u-action{position:absolute;left:-4.5px;top:31%;width:5px;height:18%;border-radius:3px 0 0 3px;
+ background:linear-gradient(180deg,#ff6a2b,#e8490f 45%,#b83206);
+ box-shadow:-1px 1px 3px #0005,inset 1px 0 1px #fff5}
+.u-guard{position:absolute;right:-7px;top:17%;width:10px;height:52%;border-radius:0 9px 9px 0;z-index:-1;
+ background:linear-gradient(180deg,#cfc8be,#a7a095 45%,#827b72);
+ box-shadow:2px 2px 5px #0004,inset -1px 1px 1px #fff6}
+.u-crown{position:absolute;right:-11.5px;top:22.5%;width:8px;height:21%;border-radius:2px 4px 4px 2px;
+ background:repeating-linear-gradient(180deg,#d7d0c6 0 2px,#7e776e 2px 3.5px);
+ box-shadow:2px 1px 4px #0005,inset -2px 0 0 #e8490f}
+.u-side{position:absolute;right:-6.5px;top:50%;width:4px;height:15%;border-radius:0 2px 2px 0;
+ background:linear-gradient(180deg,#c9c2b8,#8f887e);
+ box-shadow:1px 1px 2px #0004}
+
+#watch{position:relative;width:100%;aspect-ratio:422/514;border-radius:25%/21%;background:#000;overflow:hidden}
+#lens{height:100%;border-radius:inherit;overflow:hidden}
+#pic{display:block;width:100%;height:100%;transform:scale(1.08);-webkit-touch-callout:default;transition:transform .2s ease,opacity .22s ease}
+#pic.fx{transform:scale(-1.08,1.08)}
+#pic.fy{transform:scale(1.08,-1.08)}
+#over{position:absolute;inset:0;pointer-events:none;color:var(--d)}
+#watch::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:5;
+ background:radial-gradient(circle at var(--gx,24%) var(--gy,18%),rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 28%,rgba(255,255,255,0) 62%),
+  linear-gradient(132deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,0) 36%);
+ box-shadow:inset 0 0 0 1px #fff2;animation:glint 7s ease-in-out infinite alternate}
+@keyframes glint{0%{--gx:20%;--gy:16%}100%{--gx:34%;--gy:26%}}
+.live-t{position:absolute;overflow:visible;fill:currentColor;filter:drop-shadow(0 1px 4px #0006)}
+.live-t text{font-variant-numeric:tabular-nums;text-anchor:middle;dominant-baseline:central}
+.f-modern text{font-family:-apple-system,BlinkMacSystemFont,"SF Compact Display","SF Pro Display","Golos Text",sans-serif;font-weight:700}
+.f-classic text{font-family:ui-serif,"New York",Georgia,serif;font-weight:700}
+.f-rounded text{font-family:ui-rounded,"SF Compact Rounded","SF Pro Rounded","Arial Rounded MT Bold",sans-serif;font-weight:700}
+.blink{animation:secpulse 1s steps(1,end) infinite}
+@keyframes secpulse{0%,49%{opacity:1}50%,100%{opacity:.32}}
+#notif{position:absolute;left:50%;top:5.6%;width:4.8%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+ background:#ff3b30;box-shadow:0 0 6px #ff3b30cc,inset 0 1px 1px #fff8;z-index:4;animation:dotglow 2.4s ease-in-out infinite}
+@keyframes dotglow{0%,100%{box-shadow:0 0 5px #ff3b30bb,inset 0 1px 1px #fff8}50%{box-shadow:0 0 11px #ff3b30ff,inset 0 1px 1px #fff}}
+#notif[hidden]{display:none}
+
+.catalog-head{display:grid;gap:10px}
+.search-row{display:flex;gap:8px;align-items:center}
+#q{flex:1;font:inherit;font-size:14px;padding:9px 14px;border-radius:12px;border:1px solid #0002;background:var(--card);color:var(--ink);outline:none}
+#q:focus{border-color:var(--go)}
+.seg{display:inline-flex;background:var(--card);border-radius:12px;padding:3px;gap:2px}
+.seg button{min-height:34px;padding:4px 10px;border-radius:9px;font-size:12.5px;font-weight:500;background:transparent;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:38px;padding:6px 13px;border-radius:12px;font-size:13.5px;font-weight:500;
+ background:var(--card);color:var(--ink);display:inline-flex;align-items:center;gap:6px;border:1px solid #0001}
+.tabs button .cnt{font-size:11.5px;opacity:.65;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent}
+.tabs button[aria-pressed=true] .cnt{opacity:.8}
+
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;border:0;background:var(--chip);border-radius:12px;min-height:42px;padding:7px 13px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+#styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.card{position:relative;display:grid;gap:4px;align-content:start}
+.card .pick{background:none;padding:0;font-size:12.5px;line-height:1.25;border-radius:14px;min-height:0;text-align:center;color:var(--ink)}
+.card .fav{position:absolute;top:7px;left:7px;z-index:5;width:26px;height:26px;min-height:0;padding:0;border-radius:50%;
+ background:#0007;color:#fff8;font-size:13px;display:grid;place-items:center;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.card .fav[aria-pressed=true]{background:#000b;color:#ffd24c}
+.tw{position:relative;display:block;width:100%;aspect-ratio:422/514;border-radius:24%/20%;overflow:hidden;background:#000;
+ border:3px solid transparent;margin-bottom:4px;box-shadow:0 3px 10px #0003}
+.tw img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.tw img.fx{transform:scale(-1.08,1.08)}
+.tw img.fy{transform:scale(1.08,-1.08)}
+.tw i{position:absolute;pointer-events:none;background:currentColor;-webkit-mask:var(--g) 0 0/100% 100% no-repeat;mask:var(--g) 0 0/100% 100% no-repeat}
+.card .pick[aria-pressed=true]{font-weight:600}
+.card .pick[aria-pressed=true] .tw{border-color:var(--go);box-shadow:0 4px 14px #e8490f44}
+.empty{grid-column:1/-1;text-align:center;padding:28px 12px;color:var(--soft);font-size:14px}
+
+.dot{width:40px;height:40px;padding:0;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px #0004}
+.dot[aria-pressed=true]{background:var(--c);box-shadow:0 0 0 3px var(--go)}.dot{background:var(--c)}
+#controls{display:grid;gap:18px;align-content:start}
+.panel{background:var(--card);border-radius:16px;padding:15px;display:grid;gap:12px}
+
+.promo{background:var(--card);border-radius:16px;padding:16px;display:grid;gap:10px;border:1px solid #0001}
+.promo-links{display:flex;flex-wrap:wrap;gap:8px}
+.promo-links a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;background:var(--chip);font-size:14px;font-weight:600;text-decoration:none}
+.promo-links a.primary{background:var(--ink);color:var(--bg)}
+.promo-links a:hover{opacity:.88}
+.legal{font-size:12px;color:var(--soft);opacity:.85;line-height:1.45}
+
+#bar{position:fixed;inset:auto 0 0;z-index:30;padding:10px 16px max(12px,env(safe-area-inset-bottom));background:var(--bg-bar);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid #0001;display:grid;justify-items:center;gap:4px}
+.bar-row{display:flex;gap:8px;width:min(100%,480px)}
+#save{flex:1;background:var(--go);color:#fff;font-weight:600;font-size:16px;min-height:48px}
+#favBtn,#linkBtn{background:var(--chip);color:var(--ink);font-weight:500;font-size:14px;min-height:48px;padding:0 14px}
+#favBtn[aria-pressed=true]{color:#d99a00}
+#msg{font-size:13px;text-align:center;color:var(--soft)}#msg:empty{display:none}
+ol{margin:0;padding-left:1.3em;font-size:14px}li{margin-bottom:5px}
+dialog{border:0;padding:16px;background:#000;color:#fff;max-width:min(94vw,420px);border-radius:20px;text-align:center}
+dialog::backdrop{background:#000b}dialog img{width:100%;border-radius:12px;-webkit-touch-callout:default}dialog p{color:#ddd;margin-bottom:12px}
+dialog button{background:#333;color:#fff;margin-top:12px}
+
+@media(min-width:760px){
+ main{grid-template-columns:minmax(0,3.8fr) minmax(0,7.2fr);gap:30px;padding-top:20px}
+ #left{top:20px;align-self:start;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;margin:0;padding:0;gap:11px}
+ h1{font-size:23px}
+ .u-case{width:min(100%,228px);padding:10px}
+ .u-bezel{padding:7px}
+ .u-lug{height:20px}
+ .u-stage{padding:16px 22px}
+ #styles{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ .card .pick{font-size:13px}
+}
+</style></head><body>
+<main>
+<section id="left">
+<h1>Циферблаты Ultra 3</h1>
+<div class="brand-top">Сделано командой <a href="https://mtkv.ru" target="_blank" rel="noopener">МТКВ</a> · <a href="https://matakov.com/" target="_blank" rel="noopener">Блог Дениса Матакова</a></div>
+<div class="u-stage" id="stage">
+ <div class="u-rig" id="rig">
+  <div class="u-lug top"></div>
+  <div class="u-case">
+    <div class="u-action"></div>
+    <div class="u-guard"></div>
+    <div class="u-crown"></div>
+    <div class="u-side"></div>
+    <div class="u-bezel">
+      <div id="watch">
+        <div id="lens"><img id="pic" alt="Фон циферблата"></div>
+        <div id="over">
+          <div id="notif"></div>
+          <svg id="time" class="live-t" preserveAspectRatio="none"></svg>
+          <svg id="time2" class="live-t" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="u-lug bot"></div>
+ </div>
+</div>
+<div class="subline">
+  <strong id="activeTitle">Турбийон-Арка</strong>
+  <button class="mini-btn" id="flipToggle" aria-pressed="false">⇄ Справа</button>
+  <button class="mini-btn" id="notifToggle" aria-pressed="true"><span class="rdot"></span>Точка</button>
+</div>
+</section>
+
+<section id="controls">
+<div class="catalog-head">
+  <div class="tabs" id="tabs" role="tablist" aria-label="Коллекции"></div>
+  <div class="search-row">
+    <input id="q" type="search" placeholder="Поиск: турбина, луна, бункер, ретро, малахит..." autocomplete="off">
+    <div class="seg" id="fmtSeg" role="group" aria-label="Формат"></div>
+  </div>
+</div>
+
+<div id="styles"></div>
+
+<div class="panel">
+  <div id="colorBox"><h2 id="colorName">Цвет циферблата</h2><div class="row" id="colors"></div></div>
+  <div><h2>Расположение времени</h2><div class="row" id="posRow"></div></div>
+  <div><h2>Цвет цифр</h2><div class="row" id="digits"></div></div>
+  <div><h2>Шрифт цифр</h2><div class="row" id="fonts"></div></div>
+</div>
+
+<div class="panel">
+  <h2>Как поставить на Apple Watch Ultra 3</h2>
+  <ol>
+    <li>Нажмите «Сохранить в Фото» (на iPhone выберите «Сохранить изображение»).</li>
+    <li>Приложение Watch → «Циферблаты» → «Фото» → «Выбрать фото».</li>
+    <li id="how"></li>
+    <li>«Добавить на часы».</li>
+  </ol>
+  <p style="font-size:13px">При выборе «Слева» или «Снизу» картинка автоматически переворачивается под нужную сторону при сохранении.</p>
+</div>
+
+<footer class="promo">
+  <h2>Сделано командой МТКВ</h2>
+  <p style="font-size:14px">Эту коллекцию мы собрали для Apple Watch Ultra 3 в студии <strong>МТКВ</strong> — делаем цифровые продукты, ИИ-инструменты и автоматизацию. Про технологии, нейросети и проекты пишу в блоге.</p>
+  <div class="promo-links">
+    <a class="primary" href="https://mtkv.ru" target="_blank" rel="noopener">Команда МТКВ →</a>
+    <a href="https://matakov.com/" target="_blank" rel="noopener">Блог Дениса Матакова →</a>
+  </div>
+  <p class="legal">Бесплатная некоммерческая галерея оригинальных декоративных обоев для циферблата «Фото». Все изображения — художественные макро-рендеры без логотипов и торговых марок, не связанные со сторонними производителями часов, игр или киностудиями.</p>
+</footer>
+</section></main>
+
+<div id="bar">
+  <div class="bar-row">
+    <button id="favBtn" title="В избранное">★</button>
+    <button id="save">Сохранить в Фото</button>
+    <button id="linkBtn" title="Скопировать ссылку">Ссылка</button>
+  </div>
+  <div id="msg" role="status"></div>
+</div>
+<dialog id="sheet"><p>Нажмите на картинку и держите, затем «Сохранить в Фото».</p><img id="clean" alt="Чистый фон"><button id="close">Закрыть</button></dialog>
+<script>{
+const $=i=>document.getElementById(i);
+const TIME=[.097,.359],TIME_BOT=[.641,.903],LEFT={modern:.409,classic:.374,rounded:.398},RIGHT={modern:.909,classic:.915,rounded:.912};
+const FONTS=[['modern','Современный'],['classic','Классический'],['rounded','Закруглённый']];
+const DIGITS=[['#f4f5f7','Белый'],['#f8d8af','Персиковый'],['#cca369','Золотой'],['#b0a771','Оливковый'],['#caef89','Нежная зелень']];
+
+// [id, title, colorOptions, defaultDigitIdx, plateChoice, isSplit, tabId, tags]
+const STYLES=[
+ // ✨ OLED 45/55 — Полукруги, Женевские полосы и воздух
+ ['oled-arc-tourbillon','Турбийон-Арка',null,1,0,1,'oled','полукруг женева турбийон'],
+ ['oled-ruby-arc','Рубин-Арка',null,1,0,1,'oled','полукруг рубин золото бордовый'],
+ ['oled-moon-arc','Луна-Арка',null,1,0,1,'oled','полукруг луна космос синий'],
+ ['oled-turbine-arc','Турбина-Арка',null,1,0,1,'oled','полукруг реактивная авиация карбон'],
+ ['oled-vinyl-arc','Винил-Арка',null,1,0,1,'oled','полукруг музыка пластинка ретро'],
+ ['oled-macro-aperture','Объектив Диафрагма',null,0,0,1,'oled','полукруг фото камера оптика кожа'],
+ ['oled-gt-tachometer','Тахометр GT',null,0,0,1,'oled','полукруг авто спорт карбон красный'],
+ ['oled-geneva-emerald','Изумруд Женева',null,1,0,1,'oled','зеленый женева механика'],
+ ['oled-geneva-midnight','Полночь Женева',null,0,0,1,'oled','синий луна женева механика'],
+ ['oled-bunker-minimal','Бункер OLED',null,4,0,1,'oled','зеленый элт терминал минимал'],
+ ['oled-cyber-carbon','Кибер-Карбон',null,0,0,1,'oled','карбон оптика неон'],
+ ['oled-palladium-core','Реактор Палладий',null,0,0,1,'oled','полукруг синий медь реактор'],
+ ['vert-column','Колонна Женева',[['plate','#4a4643','Пластина',1],['black','#000','Чёрный',1]],0,1,1,'oled','женева механика'],
+ ['vert-tourbillon-column','Турбийон 50/50',[['plate','#3a3937','Пластина',1],['black','#000','Чёрный',1]],0,1,1,'oled','механика'],
+ ['vert-blue-regulator','Регулятор 50/50',[['plate','#143a80','Пластина',0],['black','#000','Чёрный',0]],0,1,1,'oled','синий механика'],
+
+ // ⌚ Высокая механика
+ ['oled-titanium-racing','Титан Гонка',null,0,0,1,'lux','скелетон титан карбон красный'],
+ ['lux-emerald-diver','Изумруд Дайвер',null,0,0,1,'lux','зеленый механика золото'],
+ ['lux-horizon-midnight','Горизонт Полночь',null,0,0,1,'lux','синий рельеф луна'],
+ ['lux-burgundy-moon','Бургунди Лунник',null,1,0,1,'lux','бордовый золото луна'],
+ ['lux-navy-waffle','Синяя Вафля',null,0,0,1,'lux','синий скелетон сталь'],
+ ['lux-champagne-moon','Шампань Лунник',null,1,0,1,'lux','золото гильоше луна'],
+ ['lux-ocean-waves','Океан Волны',null,0,0,1,'lux','синий керамика волны'],
+ ['lux-platinum-skeleton','Платина Скелетон',null,0,0,1,'lux','платина серебро скелетон'],
+ ['lux-crimson-carbon','Алый Карбон',null,1,0,1,'lux','карбон красный золото'],
+ ['sm-emerald-diver','Изумруд (мелкий)',null,0,0,0,'lux','зеленый'],
+ ['sm-horizon-midnight','Горизонт (мелкий)',null,0,0,0,'lux','синий'],
+ ['sm-navy-waffle','Вафля (мелкий)',null,0,0,0,'lux','синий'],
+ ['sm-champagne-moon','Шампань (мелкий)',null,1,0,0,'lux','золото луна'],
+ ['sm-ocean-waves','Океан (мелкий)',null,0,0,0,'lux','синий волны'],
+
+ // 🪨 Редкие материалы и Арт
+ ['oled-kintsugi-gold','Кинцуги Золото',null,1,0,1,'art','япония золото черный уруси'],
+ ['oled-malachite-gold','Малахит и Золото',null,1,0,1,'art','камень зеленый золото баланс'],
+ ['oled-obsidian-lava','Обсидиан и Лава',null,1,0,1,'art','вулкан магма камень оранжевый'],
+ ['art-meteorite-moon','Метеорит и Лунник',null,0,0,1,'art','космос титан луна'],
+ ['art-damascus-gold','Дамасская сталь',null,1,0,1,'art','дамаск золото скелетон'],
+ ['art-mokume-japan','Япония Мокумэ-ганэ',null,1,0,1,'art','мокумэ медь уруси'],
+ ['tool-space','Космос и планеты',null,1,0,0,'art','космос звезды'],
+ ['tool-pilot','Пилот (кокпит)',null,1,0,0,'art','авиация пилот'],
+ ['tool-diver','Дайвер',null,0,0,0,'art','море волны'],
+ ['tool-chrono','Хронограф',null,0,0,0,'art','хронограф'],
+
+ // 🎮 Ретро-терминалы и Игры
+ ['sci-bunker-3000','Бункер-3000',null,4,0,1,'games','зеленый элт терминал пустошь'],
+ ['sci-wasteland-amber','Пустошь Янтарь',null,1,0,1,'games','янтарный латунь терминал'],
+ ['sci-metro-tubes','Подземка Лампы',null,1,0,1,'games','лампы гейгер сталь'],
+ ['sci-agent-ring','Агент Кольцо',null,1,0,1,'games','оранжевый карбон тактика'],
+ ['oled-bathysphere-deco','Батисфера Ар-Деко',null,1,0,1,'games','латунь колба манометр подводный'],
+ ['sci-netrunner-neon','Нетраннер Неон',null,4,0,1,'games','киберпанк неон микросхема'],
+ ['sci-dual-portals','Два Портала',null,0,0,1,'games','белый синий оранжевый лаборатория'],
+ ['sm-bunker-3000','Бункер (мелкий)',null,4,0,0,'games','зеленый элт'],
+ ['sm-wasteland-amber','Пустошь (мелкий)',null,1,0,0,'games','янтарный'],
+ ['sm-metro-tubes','Подземка (мелкий)',null,1,0,0,'games','лампы гейгер'],
+ ['sm-agent-ring','Агент (мелкий)',null,1,0,0,'games','оранжевый карбон'],
+
+ // 🚀 Кино, Космос и Sci-Fi
+ ['oled-apollo-69','Аполлон-69',null,4,0,1,'scifi','космос тумблеры алюминий ретро'],
+ ['oled-forged-ingot','Кованый Слиток',null,0,0,1,'scifi','сталь дамаск броня шлем'],
+ ['oled-desert-compass','Пустыня Компас',null,1,0,1,'scifi','песок бронза синяя линза'],
+ ['oled-hunter-bronze','Охотник Бронза',null,1,0,1,'scifi','бронза красный лазер треугольник'],
+ ['sci-motion-radar','Датчик Движения',null,4,0,1,'scifi','радар бирюзовый сонар'],
+ ['sci-spy-laser','Шпионский Лазер',null,0,0,1,'scifi','лазер рубин синий'],
+ ['sci-star-scope','Звёздный Прицел',null,1,0,1,'scifi','прицел сетка кокпит'],
+ ['sci-time-flux','Поток Времени',null,4,0,1,'scifi','сталь плазма конденсатор'],
+ ['sci-neon-disc','Неоновый Диск',null,0,0,1,'scifi','неон голубой хром'],
+ ['sm-motion-radar','Радар (мелкий)',null,4,0,0,'scifi','радар сонар'],
+ ['sm-spy-laser','Лазер (мелкий)',null,0,0,0,'scifi','лазер синий'],
+ ['sm-star-scope','Прицел (мелкий)',null,1,0,0,'scifi','прицел кокпит'],
+ ['sm-time-flux','Поток (мелкий)',null,4,0,0,'scifi','сталь плазма'],
+
+ // 📟 Ретро-электроника 80-х
+ ['retro-world-silver','Ретро-Карта Серебро',null,0,0,0,'retro','серебро карта мира кварц 80е'],
+ ['retro-steel-80s','Ретро-Сталь 80-х',null,0,0,0,'retro','серебро классика жк 80е'],
+ ['retro-brick-tactical','Кирпич Тактикал 50/50',null,4,0,1,'retro','черный пластик красный'],
+ ['retro-classic-resin','Классика Пластик',null,0,0,0,'retro','черный пластик 80е'],
+ ['retro-cyber-steel','Сталь Электро',null,0,0,0,'retro','сталь голубой'],
+ ['retro-vintage-gold','Винтаж Золото',null,1,0,0,'retro','золото ретро'],
+ ['retro-brick-resin','Кирпич Тактикал',null,4,0,0,'retro','черный пластик'],
+
+ // ⚙️ Гильоше и открытая механика
+ ['time-guilloche','Турбийон гильоше',null,1,0,0,'guil','механика'],
+ ['guil-midnight','Полночь',null,0,0,0,'guil','синий'],
+ ['guil-emerald','Изумруд',null,1,0,0,'guil','зеленый'],
+ ['guil-burgundy','Бургунди',null,1,0,0,'guil','красный бордовый'],
+ ['guil-silver','Серебро',null,0,0,0,'guil','белый сталь'],
+ ['guil-salmon','Лосось',null,1,0,0,'guil','розовый'],
+ ['guil-black-gold','Чёрный с золотом',null,1,0,0,'guil','черный золото'],
+ ['guil-chocolate','Шоколад',null,1,0,0,'guil','коричневый'],
+ ['guil-ice','Лёд',null,0,0,0,'guil','голубой'],
+ ['form-sector','Сектор',null,0,0,0,'guil','синий'],
+ ['form-octagon','Восьмиугольник',null,1,0,0,'guil','темный'],
+ ['form-cartouche','Картуш',null,1,0,0,'guil','белый золото'],
+ ['form-arch','Арка',null,1,0,0,'guil','зеленый'],
+ ['form-shield','Щит',null,0,0,0,'guil','фиолетовый'],
+ ['form-lens','Линза',null,1,0,0,'guil','бирюзовый'],
+ ['form-ring','Кольцо',null,1,0,0,'guil','черный золото'],
+ ['time-tourbillon','Большой турбийон',null,1,0,0,'guil','механика'],
+ ['time-bridge','Мост',null,1,0,0,'guil','механика'],
+ ['time-blue','Синий мост',null,0,0,0,'guil','синий'],
+ ['time-green','Зелёный мост',null,1,0,0,'guil','зеленый'],
+ ['time-skeleton','Скелетон',null,1,0,0,'guil','скелетон'],
+ ['time-open-heart','Открытое сердце',null,0,0,0,'guil','механика'],
+ ['time-calendar','Календарь',null,1,0,0,'guil','календарь']
+];
+
+const TABS=[
+ ['oled','✨ OLED 45/55'],
+ ['lux','⌚ Механика'],
+ ['art','🪨 Материалы'],
+ ['games','🎮 Терминалы'],
+ ['scifi','🚀 Космос и Sci-Fi'],
+ ['retro','📟 Ретро 80-х'],
+ ['guil','⚙️ Гильоше'],
+ ['fav','★ Избранное'],
+ ['all','Все']
+];
+const FMTS=[['all','Все'],['split','50/50'],['small','Мелкие']];
+
+const KEY='dial-picker-15',first={style:'oled-arc-tourbillon',color:'plate',digit:'#f8d8af',font:'modern',tab:'oled',fmt:'all',notif:true,flip:false,favs:[]};
+let st={...first};try{st={...first,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+if(!Array.isArray(st.favs))st.favs=[];
+const hashId=location.hash.slice(1);
+if(hashId&&STYLES.some(s=>s[0]===hashId)){
+ const hs=STYLES.find(s=>s[0]===hashId);
+ st.style=hs[0];st.tab=hs[6];st.fmt='all';
+ st.digit=DIGITS[hs[2]?hs[2][0][3]:hs[3]][0];
+ st.font=hs[0].startsWith('retro-')?'rounded':'modern';
+}
+const style=()=>STYLES.find(s=>s[0]===st.style)||STYLES[0];
+const tone=(s,c)=>(s[2].find(x=>x[0]===c)||s[2][0])[0];
+const file=(s,c)=>!s[2]?s[0]:s[4]?`${s[0]}-${tone(s,c)}`:`${s[0]}-${tone(s,c)}-open`;
+const defFont=id=>id.startsWith('retro-')?'rounded':'modern';
+const defDigit=s=>DIGITS[s[2]?s[2][0][3]:s[3]][0];
+const chip=(v,t,on)=>`<button data-v="${v}" aria-pressed="${on}">${t}</button>`;
+const dot=(v,c,t,on)=>`<button class="dot" data-v="${v}" style="--c:${c}" aria-label="${t}" title="${t}" aria-pressed="${on}"></button>`;
+const mark=(box,v)=>{for(const b of $(box).children)b.setAttribute('aria-pressed',b.dataset.v===v)};
+const place=(el,l,r,t,b,g)=>{const e=el.style;e.left=l*100+'%';e.right=(1-r)*100+'%';e.top=t*100+'%';e.height=(b-t)*100+'%';e.setProperty('--g',`url(glyph/${g}.png)`)};
+
+function nowHM(){
+ const d=new Date();
+ return [String(d.getHours()).padStart(2,'0'),String(d.getMinutes()).padStart(2,'0')];
+}
+function renderLiveClock(big,fnt,flip){
+ const [hh,mm]=nowHM(),t1=$('time'),t2=$('time2'),cls='live-t f-'+fnt;
+ t1.setAttribute('class',cls);t2.setAttribute('class',cls);
+ t2.hidden=!big;
+ if(big){
+  const p1=flip?[.083,.385,.083,.469]:[.615,.917,.083,.469];
+  const p2=flip?[.083,.427,.53,.917]:[.573,.917,.53,.917];
+  const setBox=(el,p,txt)=>{
+   el.style.left=p[0]*100+'%';el.style.right=(1-p[1])*100+'%';el.style.top=p[2]*100+'%';el.style.height=(p[3]-p[2])*100+'%';el.style.width=(p[1]-p[0])*100+'%';
+   el.setAttribute('viewBox','0 0 100 100');
+   el.innerHTML=`<text x="50" y="52" font-size="118" textLength="96" lengthAdjust="spacingAndGlyphs">${txt}</text>`;
+  };
+  setBox(t1,p1,hh);setBox(t2,p2,mm);
+ }else{
+  const [a,b]=flip?TIME_BOT:TIME,l=LEFT[fnt],r=RIGHT[fnt];
+  t1.style.left=l*100+'%';t1.style.right=(1-r)*100+'%';t1.style.top=a*100+'%';t1.style.height=(b-a)*100+'%';t1.style.width=(r-l)*100+'%';
+  t1.setAttribute('viewBox','0 0 210 100');
+  t1.innerHTML=`<text x="105" y="52" font-size="108" textLength="202" lengthAdjust="spacingAndGlyphs">${hh}<tspan class="blink">:</tspan>${mm}</text>`;
+ }
+}
+function layoutTime(t1,t2,big,fnt,flip){
+ t2.hidden=!big;
+ if(big){
+  if(flip){place(t1,.083,.385,.083,.469,fnt+'-h');place(t2,.083,.427,.53,.917,fnt+'-m')}
+  else{place(t1,.615,.917,.083,.469,fnt+'-h');place(t2,.573,.917,.53,.917,fnt+'-m')}
+ }else{
+  const [a,b]=flip?TIME_BOT:TIME;
+  place(t1,LEFT[fnt],RIGHT[fnt],a,b,fnt);
+ }
+}
+function filtered(){
+ const q=$('q').value.trim().toLowerCase();
+ return STYLES.filter(s=>{
+  if(st.fmt==='split'&&!s[5])return false;
+  if(st.fmt==='small'&&s[5])return false;
+  if(q)return (s[1]+' '+s[0]+' '+(s[7]||'')).toLowerCase().includes(q);
+  if(st.tab==='all')return true;
+  if(st.tab==='fav')return st.favs.includes(s[0]);
+  return s[6]===st.tab;
+ });
+}
+function renderTabs(){
+ $('tabs').innerHTML=TABS.map(([id,label])=>{
+  const n=id==='all'?STYLES.length:id==='fav'?st.favs.length:STYLES.filter(s=>s[6]===id).length;
+  return `<button data-v="${id}" role="tab" aria-pressed="${st.tab===id}">${label}<span class="cnt">${n}</span></button>`;
+ }).join('');
+}
+function renderGrid(){
+ const list=filtered();
+ if(!list.length){
+  $('styles').innerHTML=`<div class="empty">${st.tab==='fav'?'Пока пусто — нажмите ★ на понравившихся циферблатах.':'Ничего не найдено по этому фильтру.'}</div>`;
+  return;
+ }
+ $('styles').innerHTML=list.map(s=>`<div class="card"><button class="fav" data-fav="${s[0]}" aria-pressed="${st.favs.includes(s[0])}" title="В избранное">★</button><button class="pick" data-v="${s[0]}"><span class="tw"><img alt="" width="211" height="257" loading="lazy"><i></i><i></i></span>${s[1]}</button></div>`).join('');
+}
+function draw(){
+ const s=style(),f=file(s,st.color),big=!!s[5],fl=!!st.flip;
+ $('pic').src=`img/${f}.jpg`;
+ $('pic').className=fl?(big?'fx':'fy'):'';
+ $('over').style.setProperty('--d',st.digit);
+ $('activeTitle').textContent=s[1];
+ $('notif').hidden=!st.notif;$('notifToggle').setAttribute('aria-pressed',!!st.notif);
+ $('flipToggle').textContent=big?(fl?'⇄ Слева':'⇄ Справа'):(fl?'⇅ Снизу':'⇅ Сверху');
+ $('flipToggle').setAttribute('aria-pressed',fl);
+ $('favBtn').setAttribute('aria-pressed',st.favs.includes(s[0]));
+ $('posRow').innerHTML=big
+  ?chip('0','Справа (классика)',!fl)+chip('1','Слева (зеркало)',fl)
+  :chip('0','Сверху',!fl)+chip('1','Снизу (зеркало)',fl);
+ renderLiveClock(big,st.font,fl);
+ for(const x of $('styles').querySelectorAll('button.pick')){
+  const o=STYLES.find(q=>q[0]===x.dataset.v),sel=o===s,tw=x.firstChild,obig=!!o[5];
+  tw.children[0].src=`thumb/${file(o,sel?st.color:'')}.jpg`;
+  tw.children[0].className=fl?(obig?'fx':'fy'):'';
+  tw.style.color=sel?st.digit:defDigit(o);
+  layoutTime(tw.children[1],tw.children[2],obig,sel?st.font:defFont(o[0]),fl);
+  x.setAttribute('aria-pressed',sel);
+ }
+ $('colorBox').hidden=!s[2];$('colorName').textContent=s[4]?'Под цифрами: пластина или чёрный':'Цвет циферблата';
+ if(s[2])$('colors').innerHTML=s[2].map(c=>dot(c[0],c[1],c[2],tone(s,st.color)===c[0])).join('');
+ renderTabs();mark('fmtSeg',st.fmt);mark('digits',st.digit);mark('fonts',st.font);
+ const name=FONTS.find(x=>x[0]===st.font)[1],col=DIGITS.find(x=>x[0]===st.digit)[1];
+ const where=big?(fl?'Наибольший, слева':'Наибольший, справа'):(fl?'Мелкий, внизу':'Мелкий, вверху');
+ $('how').textContent=`Размер «${where}», шрифт «${name}», стиль «Естественный», цвет цифр «${col}» или близкий.`;
+ $('msg').textContent='';
+ try{history.replaceState(null,'','#'+s[0]);localStorage.setItem(KEY,JSON.stringify(st))}catch{}
+}
+async function getExportBlob(){
+ const s=style(),big=!!s[5],fl=!!st.flip,base=file(s,st.color);
+ const suffix=fl?(big?'-left':'-bottom'):'';
+ const filename=base+suffix+'.jpg';
+ if(!fl){const r=await fetch(`img/${base}.jpg`);return{blob:await r.blob(),filename}}
+ const img=new Image();img.crossOrigin='anonymous';
+ await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=`img/${base}.jpg`});
+ const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+ const ctx=c.getContext('2d');
+ if(big){ctx.translate(c.width,0);ctx.scale(-1,1)}else{ctx.translate(0,c.height);ctx.scale(1,-1)}
+ ctx.drawImage(img,0,0);
+ const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.95));
+ return{blob,filename};
+}
+function toggleFav(id){
+ const i=st.favs.indexOf(id);
+ if(i>=0)st.favs.splice(i,1);else st.favs.push(id);
+ if(st.tab==='fav')renderGrid();
+ else{const b=$('styles').querySelector(`[data-fav="${id}"]`);if(b)b.setAttribute('aria-pressed',st.favs.includes(id))}
+ draw();
+}
+$('fmtSeg').innerHTML=FMTS.map(x=>chip(x[0],x[1])).join('');
+$('fonts').innerHTML=FONTS.map(x=>chip(x[0],x[1])).join('');
+$('digits').innerHTML=DIGITS.map(x=>dot(x[0],x[0],x[1])).join('');
+renderGrid();
+const on=(box,fn)=>$(box).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==undefined){fn(b.dataset.v);draw()}});
+on('tabs',v=>{st.tab=v;$('q').value='';renderGrid()});
+on('fmtSeg',v=>{st.fmt=v;renderGrid()});
+on('posRow',v=>st.flip=v==='1');
+on('fonts',v=>st.font=v);
+on('digits',v=>st.digit=v);
+on('colors',v=>{st.color=v;st.digit=DIGITS[style()[2].find(c=>c[0]===v)[3]][0]});
+$('styles').addEventListener('click',e=>{
+ const fb=e.target.closest('[data-fav]');if(fb){toggleFav(fb.dataset.fav);return}
+ const pb=e.target.closest('button.pick');if(!pb)return;
+ const v=pb.dataset.v;st.style=v;st.font=defFont(v);const s=style();
+ if(s[2])st.color=s[2][0][0];st.digit=defDigit(s);draw();
+});
+$('q').addEventListener('input',()=>{renderGrid();draw()});
+$('flipToggle').addEventListener('click',()=>{st.flip=!st.flip;draw()});
+$('notifToggle').addEventListener('click',()=>{st.notif=!st.notif;draw()});
+$('favBtn').addEventListener('click',()=>toggleFav(style()[0]));
+$('linkBtn').addEventListener('click',async()=>{
+ const url=location.origin+location.pathname+'#'+style()[0];
+ try{await navigator.clipboard.writeText(url);$('msg').textContent='Ссылка скопирована: '+url}
+ catch{$('msg').textContent=url}
+});
+const sheet=async()=>{try{const {blob}=await getExportBlob();$('clean').src=URL.createObjectURL(blob)}catch{$('clean').src=$('pic').src}$('sheet').showModal()};
+$('save').addEventListener('click',async()=>{
+ try{
+  const {blob,filename}=await getExportBlob();
+  const f=new File([blob],filename,{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){
+   await navigator.share({files:[f],title:style()[1]});
+   $('msg').textContent='Выберите «Сохранить изображение» в меню.';return;
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  $('msg').textContent='Файл скачан ('+filename+').';
+ }catch(e){if(e?.name!=='AbortError')sheet()}
+});
+$('close').addEventListener('click',()=>$('sheet').close());
+// Live clock tick every 5s + interactive 3D titanium tilt & sapphire glass glare
+setInterval(()=>{const s=style();renderLiveClock(!!s[5],st.font,!!st.flip)},5000);
+const stage=$('stage'),rig=$('rig'),watchEl=$('watch');
+stage.addEventListener('pointermove',e=>{
+ const r=stage.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width-.5,ny=(e.clientY-r.top)/r.height-.5;
+ rig.style.setProperty('--ry',(nx*16).toFixed(2)+'deg');
+ rig.style.setProperty('--rx',(-ny*14).toFixed(2)+'deg');
+ watchEl.style.setProperty('--gx',Math.round((.5+nx*.8)*100)+'%');
+ watchEl.style.setProperty('--gy',Math.round((.5+ny*.8)*100)+'%');
+});
+stage.addEventListener('pointerleave',()=>{rig.style.setProperty('--rx','0deg');rig.style.setProperty('--ry','0deg')});
+draw();
+}</script></body></html>
