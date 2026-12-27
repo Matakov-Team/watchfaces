@@ -131,15 +131,28 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .legal{font-size:12px;color:var(--soft);opacity:.85;line-height:1.45}
 
 #bar{position:fixed;inset:auto 0 0;z-index:30;padding:10px 16px max(12px,env(safe-area-inset-bottom));background:var(--bg-bar);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid #0001;display:grid;justify-items:center;gap:4px}
-.bar-row{display:flex;gap:8px;width:min(100%,480px)}
-#save{flex:1;background:var(--go);color:#fff;font-weight:600;font-size:16px;min-height:48px}
-#favBtn,#linkBtn{background:var(--chip);color:var(--ink);font-weight:500;font-size:14px;min-height:48px;padding:0 14px}
+.bar-row{display:flex;gap:8px;width:min(100%,520px)}
+#save{flex:1;background:var(--go);color:#fff;font-weight:600;font-size:15.5px;min-height:48px}
+#packBtn,#favBtn,#linkBtn{background:var(--chip);color:var(--ink);font-weight:500;font-size:14px;min-height:48px;padding:0 13px}
 #favBtn[aria-pressed=true]{color:#d99a00}
 #msg{font-size:13px;text-align:center;color:var(--soft)}#msg:empty{display:none}
 ol{margin:0;padding-left:1.3em;font-size:14px}li{margin-bottom:5px}
-dialog{border:0;padding:16px;background:#000;color:#fff;max-width:min(94vw,420px);border-radius:20px;text-align:center}
-dialog::backdrop{background:#000b}dialog img{width:100%;border-radius:12px;-webkit-touch-callout:default}dialog p{color:#ddd;margin-bottom:12px}
-dialog button{background:#333;color:#fff;margin-top:12px}
+dialog{border:0;padding:18px;background:var(--card);color:var(--ink);width:min(94vw,430px);border-radius:20px;text-align:left;box-shadow:0 24px 60px #0008}
+dialog::backdrop{background:#000b;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog img{width:100%;border-radius:12px;-webkit-touch-callout:default}
+dialog h2{font-size:18px;margin:0 0 8px}
+dialog p{font-size:13.5px;margin:0 0 12px;color:var(--soft)}
+.pack-opts{display:grid;gap:8px;margin:10px 0 14px}
+.pack-opt{display:flex;justify-content:space-between;align-items:center;width:100%;padding:11px 14px;border-radius:12px;background:var(--chip);color:var(--ink);font-size:14px;font-weight:500;text-align:left}
+.pack-opt[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pack-opt small{opacity:.75;font-weight:600}
+.pack-actions{display:flex;gap:8px;margin-top:10px}
+.pack-actions button{flex:1;min-height:46px;font-weight:600}
+.pack-go{background:var(--go);color:#fff}
+.pack-status{font-size:13px;color:var(--go);font-weight:500;min-height:18px;margin-top:6px}
+.pack-tip{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:12.5px;line-height:1.45;color:var(--soft)}
+.pack-tip b{color:var(--ink)}
+.dlg-close{width:100%;margin-top:10px;background:var(--chip);color:var(--ink)}
 
 @media(min-width:760px){
  main{grid-template-columns:minmax(0,3.8fr) minmax(0,7.2fr);gap:30px;padding-top:20px}
@@ -230,11 +243,27 @@ dialog button{background:#333;color:#fff;margin-top:12px}
   <div class="bar-row">
     <button id="favBtn" title="В избранное">★</button>
     <button id="save">Сохранить в Фото</button>
+    <button id="packBtn" title="Скачать пак или избранное разом">Пак</button>
     <button id="linkBtn" title="Скопировать ссылку">Ссылка</button>
   </div>
   <div id="msg" role="status"></div>
 </div>
-<dialog id="sheet"><p>Нажмите на картинку и держите, затем «Сохранить в Фото».</p><img id="clean" alt="Чистый фон"><button id="close">Закрыть</button></dialog>
+<dialog id="sheet"><p>Нажмите на картинку и держите, затем «Сохранить в Фото».</p><img id="clean" alt="Чистый фон"><button class="dlg-close" id="close">Закрыть</button></dialog>
+<dialog id="packDlg">
+  <h2>Скачать пак разом</h2>
+  <p>На iPhone откроется системное меню «Поделиться» — нажмите <b>«Сохранить N изображений»</b>, чтобы залить все фото сразу в галерею (учитывается выбранная сторона ⇄).</p>
+  <div class="pack-opts" id="packOpts"></div>
+  <div class="pack-status" id="packStatus"></div>
+  <div class="pack-actions">
+    <button class="pack-go" id="packShare">В Фото (разом)</button>
+    <button id="packZip">ZIP-архив</button>
+  </div>
+  <div class="pack-tip">
+    <b>Как сохранять сразу в альбом «Watch» на iPhone в 1 тап:</b><br>
+    Откройте приложение <b>Команды</b> → <b>+</b> → добавьте 1 действие <b>«Сохранить в фотоальбом»</b> (выберите альбом <i>Watch</i>) → внизу нажмите <b>ⓘ</b> → включите <b>«На листе “Поделиться”»</b> (принимать: Изображения). После этого ваша команда появится прямо в меню кнопки «В Фото (разом)» — все картинки упадут в нужный альбом за 1 тап!
+  </div>
+  <button class="dlg-close" id="packClose">Закрыть</button>
+</dialog>
 <script>{
 const $=i=>document.getElementById(i);
 const TIME=[.097,.359],TIME_BOT=[.641,.903],LEFT={modern:.409,classic:.374,rounded:.398},RIGHT={modern:.909,classic:.915,rounded:.912};
@@ -474,8 +503,8 @@ function draw(){
  $('msg').textContent='';
  try{history.replaceState(null,'','#'+s[0]);localStorage.setItem(KEY,JSON.stringify(st))}catch{}
 }
-async function getExportBlob(){
- const s=style(),big=!!s[5],fl=!!st.flip,base=file(s,st.color);
+async function getExportBlobFor(s,col,fl){
+ const big=!!s[5],base=file(s,col);
  const suffix=fl?(big?'-left':'-bottom'):'';
  const filename=base+suffix+'.jpg';
  if(!fl){const r=await fetch(`img/${base}.jpg`);return{blob:await r.blob(),filename}}
@@ -487,6 +516,99 @@ async function getExportBlob(){
  ctx.drawImage(img,0,0);
  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.95));
  return{blob,filename};
+}
+const getExportBlob=()=>getExportBlobFor(style(),st.color,!!st.flip);
+
+// Minimal zero-dependency ZIP builder (STORE mode — JPEGs are already compressed)
+function makeZip(entries){
+ const crcTab=new Uint32Array(256);
+ for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);crcTab[i]=c}
+ const crc32=buf=>{let c=0xffffffff;for(let i=0;i<buf.length;i++)c=crcTab[(c^buf[i])&255]^(c>>>8);return(c^0xffffffff)>>>0};
+ const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+ for(const {name,data} of entries){
+  const nb=enc.encode(name),crc=crc32(data),sz=data.length;
+  const lh=new DataView(new ArrayBuffer(30));
+  lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint32(14,crc,true);
+  lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);lh.setUint16(26,nb.length,true);
+  parts.push(new Uint8Array(lh.buffer),nb,data);
+  const ch=new DataView(new ArrayBuffer(46));
+  ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);
+  ch.setUint32(16,crc,true);ch.setUint32(20,sz,true);ch.setUint32(24,sz,true);
+  ch.setUint16(28,nb.length,true);ch.setUint32(42,off,true);
+  cd.push(new Uint8Array(ch.buffer),nb);
+  off+=30+nb.length+sz;
+ }
+ const cdSize=cd.reduce((a,b)=>a+b.length,0);
+ const eocd=new DataView(new ArrayBuffer(22));
+ eocd.setUint32(0,0x06054b50,true);eocd.setUint16(8,entries.length,true);eocd.setUint16(10,entries.length,true);
+ eocd.setUint32(12,cdSize,true);eocd.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(eocd.buffer)],{type:'application/zip'});
+}
+
+let packChoice='cur';
+function packLists(){
+ const favList=STYLES.filter(s=>st.favs.includes(s[0]));
+ const curList=filtered().slice(0,24);
+ const tabLabel=(TABS.find(t=>t[0]===st.tab)||['','Текущая вкладка'])[1];
+ return {
+  cur:{label:`Вкладка «${tabLabel}»`,list:curList,slug:st.tab},
+  fav:{label:'★ Все избранные',list:favList.slice(0,24),slug:'favorites'}
+ };
+}
+function openPackDlg(){
+ const pl=packLists();
+ if(st.tab==='fav'||(!pl.cur.list.length&&pl.fav.list.length))packChoice='fav';
+ else if(packChoice==='fav'&&!pl.fav.list.length)packChoice='cur';
+ const renderOpts=()=>{
+  $('packOpts').innerHTML=['cur','fav'].map(k=>{
+   const o=pl[k],n=o.list.length;
+   return `<button class="pack-opt" data-pk="${k}" aria-pressed="${packChoice===k}" ${n?'':'disabled'}><span>${o.label}</span><small>${n} шт.${n>=24?' (макс. 24)':''}</small></button>`;
+  }).join('');
+  const n=pl[packChoice].list.length;
+  $('packShare').textContent=n?`В Фото (${n} шт.)`:'Нет выбранных';
+  $('packShare').disabled=!n;$('packZip').disabled=!n;
+ };
+ renderOpts();
+ $('packStatus').textContent='';
+ $('packOpts').onclick=e=>{const b=e.target.closest('[data-pk]');if(b&&!b.disabled){packChoice=b.dataset.pk;renderOpts()}};
+ $('packDlg').showModal();
+}
+async function runPack(asZip){
+ const pl=packLists()[packChoice],list=pl.list;
+ if(!list.length)return;
+ $('packShare').disabled=true;$('packZip').disabled=true;
+ try{
+  const files=[],zipEntries=[];
+  for(let i=0;i<list.length;i++){
+   $('packStatus').textContent=`Готовим ${i+1} из ${list.length}...`;
+   const {blob,filename}=await getExportBlobFor(list[i],list[i]===style()?st.color:'',!!st.flip);
+   if(asZip)zipEntries.push({name:filename,data:new Uint8Array(await blob.arrayBuffer())});
+   else files.push(new File([blob],filename,{type:'image/jpeg'}));
+  }
+  if(asZip){
+   $('packStatus').textContent='Собираем ZIP...';
+   const z=makeZip(zipEntries),a=document.createElement('a');
+   a.href=URL.createObjectURL(z);a.download=`watchfaces-${pl.slug}.zip`;a.click();
+   setTimeout(()=>URL.revokeObjectURL(a.href),6000);
+   $('packStatus').textContent=`Готово: watchfaces-${pl.slug}.zip (${list.length} фото).`;
+  }else if(navigator.canShare&&navigator.canShare({files})){
+   $('packStatus').textContent='Открываем меню «Поделиться»...';
+   await navigator.share({files,title:`Циферблаты Ultra 3 (${list.length})`});
+   $('packStatus').textContent='Готово! Нажмите «Сохранить изображения» или вашу команду альбома.';
+  }else{
+   $('packStatus').textContent='На этом устройстве пакетная отправка в Фото недоступна — скачиваем ZIP...';
+   const ze=[];for(const f of files)ze.push({name:f.name,data:new Uint8Array(await f.arrayBuffer())});
+   const z=makeZip(ze),a=document.createElement('a');
+   a.href=URL.createObjectURL(z);a.download=`watchfaces-${pl.slug}.zip`;a.click();
+   setTimeout(()=>URL.revokeObjectURL(a.href),6000);
+   $('packStatus').textContent=`Скачан ZIP (${list.length} фото).`;
+  }
+ }catch(e){
+  if(e?.name!=='AbortError')$('packStatus').textContent='Не удалось отправить — попробуйте кнопку «ZIP-архив».';
+  else $('packStatus').textContent='';
+ }finally{
+  $('packShare').disabled=false;$('packZip').disabled=false;
+ }
 }
 function toggleFav(id){
  const i=st.favs.indexOf(id);
@@ -536,6 +658,10 @@ $('save').addEventListener('click',async()=>{
  }catch(e){if(e?.name!=='AbortError')sheet()}
 });
 $('close').addEventListener('click',()=>$('sheet').close());
+$('packBtn').addEventListener('click',openPackDlg);
+$('packClose').addEventListener('click',()=>$('packDlg').close());
+$('packShare').addEventListener('click',()=>runPack(false));
+$('packZip').addEventListener('click',()=>runPack(true));
 // Live clock tick every 5s + interactive 3D titanium tilt & sapphire glass glare
 setInterval(()=>{const s=style();renderLiveClock(!!s[5],st.font,!!st.flip)},5000);
 const stage=$('stage'),rig=$('rig'),watchEl=$('watch');
