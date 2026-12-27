@@ -1,10 +1,7 @@
 services:
   watchfaces:
-    image: mirror.gcr.io/library/nginx:alpine
+    build: .
     restart: unless-stopped
-    volumes:
-      - ./app:/usr/share/nginx/html:ro
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
     networks:
       - dokploy-network
     healthcheck:
