@@ -381,6 +381,7 @@ const STYLES=[
 ];
 
 const TABS=[
+ ['all','Все'],
  ['oled','✨ OLED 45/55'],
  ['lux','⌚ Механика'],
  ['art','🪨 Материалы'],
@@ -388,12 +389,12 @@ const TABS=[
  ['scifi','🚀 Космос и Sci-Fi'],
  ['retro','📟 Ретро 80-х'],
  ['guil','⚙️ Гильоше'],
- ['fav','★ Избранное'],
- ['all','Все']
+ ['fav','★ Избранное']
 ];
+const TAB_TITLES=Object.fromEntries(TABS);
 const FMTS=[['all','Все'],['split','50/50'],['small','Мелкие']];
 
-const KEY='dial-picker-15',first={style:'oled-arc-tourbillon',color:'plate',digit:'#f8d8af',font:'modern',tab:'oled',fmt:'all',notif:true,flip:false,favs:[]};
+const KEY='dial-picker-16',first={style:'oled-arc-tourbillon',color:'plate',digit:'#f8d8af',font:'modern',tab:'all',fmt:'all',notif:true,flip:false,favs:[]};
 let st={...first};try{st={...first,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 if(!Array.isArray(st.favs))st.favs=[];
 const hashId=location.hash.slice(1);
@@ -470,7 +471,13 @@ function renderGrid(){
   $('styles').innerHTML=`<div class="empty">${st.tab==='fav'?'Пока пусто — нажмите ★ на понравившихся циферблатах.':'Ничего не найдено по этому фильтру.'}</div>`;
   return;
  }
- $('styles').innerHTML=list.map(s=>`<div class="card"><button class="fav" data-fav="${s[0]}" aria-pressed="${st.favs.includes(s[0])}" title="В избранное">★</button><button class="pick" data-v="${s[0]}"><span class="tw"><img alt="" width="211" height="257" loading="lazy"><i></i><i></i></span>${s[1]}</button></div>`).join('');
+ const showHead=st.tab==='all'&&!$('q').value.trim();
+ let lastTab='',out='';
+ for(const s of list){
+  if(showHead&&s[6]!==lastTab){lastTab=s[6];out+=`<h3 style="grid-column:1/-1;font-size:15px;font-weight:600;color:var(--soft);margin:14px 0 2px;text-align:left">${TAB_TITLES[lastTab]||lastTab}</h3>`}
+  out+=`<div class="card"><button class="fav" data-fav="${s[0]}" aria-pressed="${st.favs.includes(s[0])}" title="В избранное">★</button><button class="pick" data-v="${s[0]}"><span class="tw"><img alt="" width="211" height="257" loading="lazy"><i></i><i></i></span>${s[1]}</button></div>`;
+ }
+ $('styles').innerHTML=out;
 }
 function draw(){
  const s=style(),f=file(s,st.color),big=!!s[5],fl=!!st.flip;
