@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <title>Циферблаты для Apple Watch Ultra 3 — МТКВ</title>
-<meta name="description" content="Бесплатная коллекция из 93 фотореалистичных макро-циферблатов для Apple Watch Ultra 3 от команды МТКВ: OLED 45/55, швейцарская механика, ретро-электроника 80-х, sci-fi, космос и редкие материалы.">
-<meta property="og:title" content="93 циферблата для Apple Watch Ultra 3 — МТКВ">
+<meta name="description" content="Бесплатная коллекция из 105 фотореалистичных макро-циферблатов для Apple Watch Ultra 3 от команды МТКВ: OLED 45/55, Магия с половиной лица, Звездолёт, Галактика, Задача трёх тел, механика и ретро 80-х.">
+<meta property="og:title" content="105 циферблатов для Apple Watch Ultra 3 — МТКВ">
 <meta property="og:description" content="Макро-циферблаты для Apple Watch Ultra 3 от команды МТКВ: OLED 45/55 с женевскими полосами, механика, ретро-кварц 80-х, космос и редкие материалы.">
 <meta property="og:image" content="https://matakov.com/watchfaces/img/oled-arc-tourbillon.jpg">
 <meta property="og:type" content="website">
@@ -272,10 +272,36 @@ const DIGITS=[['#f4f5f7','Белый'],['#f8d8af','Персиковый'],['#cca
 
 // [id, title, colorOptions, defaultDigitIdx, plateChoice, isSplit, tabId, tags]
 const STYLES=[
+ // ⚡ Магия (половина лица и палочка)
+ ['mega-magic-young-wizard','Юный Волшебник',null,0,0,1,'magic','магия очки палочка лицо'],
+ ['mega-magic-witch','Умница с Палочкой',null,1,0,1,'magic','магия палочка лицо бордовый'],
+ ['mega-magic-headmaster','Старый Профессор',null,0,0,1,'magic','магия борода очки палочка'],
+ ['mega-magic-potions','Тёмный Зельевар',null,4,0,1,'magic','магия зелье плащ палочка зеленый'],
+
+ // 🖖 Звездолёт
+ ['mega-starship-console','Панель Звездолёта',null,1,0,1,'trek','звездолет консоль панель космос'],
+ ['mega-warp-core','Варп-Ядро',null,0,0,1,'trek','звездолет реактор синий варп'],
+ ['mega-gold-delta','Дельта-Знак',null,1,0,1,'trek','звездолет эмблема золото'],
+
+ // ⚔️ Галактика
+ ['mega-crimson-saber','Красный Меч',null,1,0,1,'galaxy','меч лазер красный галактика'],
+ ['mega-blue-saber','Синий Меч',null,0,0,1,'galaxy','меч лазер синий галактика'],
+ ['mega-dark-helmet','Тёмный Шлем',null,0,0,1,'galaxy','шлем черный галактика'],
+ ['oled-forged-ingot','Кованый Слиток',null,0,0,1,'galaxy','сталь дамаск броня шлем'],
+ ['sci-star-scope','Звёздный Прицел',null,1,0,1,'galaxy','прицел сетка кокпит'],
+ ['sm-star-scope','Прицел (мелкий)',null,1,0,0,'galaxy','прицел кокпит'],
+
+ // 🌌 Три Тела и Космос
+ ['mega-three-suns','Три Солнца',null,1,0,1,'space','три тела солнца орбита космос'],
+ ['mega-mirror-droplet','Зеркальная Капля',null,0,0,1,'space','три тела капля зонд хром космос'],
+ ['oled-apollo-69','Аполлон-69',null,4,0,1,'space','космос тумблеры алюминий ретро'],
+ ['oled-moon-arc','Луна-Арка',null,1,0,1,'space','полукруг луна космос синий'],
+ ['art-meteorite-moon','Метеорит и Лунник',null,0,0,1,'space','космос титан луна'],
+ ['tool-space','Космос и планеты',null,1,0,0,'space','космос звезды'],
+
  // ✨ OLED 45/55 — Полукруги, Женевские полосы и воздух
  ['oled-arc-tourbillon','Турбийон-Арка',null,1,0,1,'oled','полукруг женева турбийон'],
  ['oled-ruby-arc','Рубин-Арка',null,1,0,1,'oled','полукруг рубин золото бордовый'],
- ['oled-moon-arc','Луна-Арка',null,1,0,1,'oled','полукруг луна космос синий'],
  ['oled-turbine-arc','Турбина-Арка',null,1,0,1,'oled','полукруг реактивная авиация карбон'],
  ['oled-vinyl-arc','Винил-Арка',null,1,0,1,'oled','полукруг музыка пластинка ретро'],
  ['oled-macro-aperture','Объектив Диафрагма',null,0,0,1,'oled','полукруг фото камера оптика кожа'],
@@ -309,10 +335,8 @@ const STYLES=[
  ['oled-kintsugi-gold','Кинцуги Золото',null,1,0,1,'art','япония золото черный уруси'],
  ['oled-malachite-gold','Малахит и Золото',null,1,0,1,'art','камень зеленый золото баланс'],
  ['oled-obsidian-lava','Обсидиан и Лава',null,1,0,1,'art','вулкан магма камень оранжевый'],
- ['art-meteorite-moon','Метеорит и Лунник',null,0,0,1,'art','космос титан луна'],
  ['art-damascus-gold','Дамасская сталь',null,1,0,1,'art','дамаск золото скелетон'],
  ['art-mokume-japan','Япония Мокумэ-ганэ',null,1,0,1,'art','мокумэ медь уруси'],
- ['tool-space','Космос и планеты',null,1,0,0,'art','космос звезды'],
  ['tool-pilot','Пилот (кокпит)',null,1,0,0,'art','авиация пилот'],
  ['tool-diver','Дайвер',null,0,0,0,'art','море волны'],
  ['tool-chrono','Хронограф',null,0,0,0,'art','хронограф'],
@@ -330,19 +354,15 @@ const STYLES=[
  ['sm-metro-tubes','Подземка (мелкий)',null,1,0,0,'games','лампы гейгер'],
  ['sm-agent-ring','Агент (мелкий)',null,1,0,0,'games','оранжевый карбон'],
 
- // 🚀 Кино, Космос и Sci-Fi
- ['oled-apollo-69','Аполлон-69',null,4,0,1,'scifi','космос тумблеры алюминий ретро'],
- ['oled-forged-ingot','Кованый Слиток',null,0,0,1,'scifi','сталь дамаск броня шлем'],
+ // 🚀 Кино и Sci-Fi
  ['oled-desert-compass','Пустыня Компас',null,1,0,1,'scifi','песок бронза синяя линза'],
  ['oled-hunter-bronze','Охотник Бронза',null,1,0,1,'scifi','бронза красный лазер треугольник'],
  ['sci-motion-radar','Датчик Движения',null,4,0,1,'scifi','радар бирюзовый сонар'],
  ['sci-spy-laser','Шпионский Лазер',null,0,0,1,'scifi','лазер рубин синий'],
- ['sci-star-scope','Звёздный Прицел',null,1,0,1,'scifi','прицел сетка кокпит'],
  ['sci-time-flux','Поток Времени',null,4,0,1,'scifi','сталь плазма конденсатор'],
  ['sci-neon-disc','Неоновый Диск',null,0,0,1,'scifi','неон голубой хром'],
  ['sm-motion-radar','Радар (мелкий)',null,4,0,0,'scifi','радар сонар'],
  ['sm-spy-laser','Лазер (мелкий)',null,0,0,0,'scifi','лазер синий'],
- ['sm-star-scope','Прицел (мелкий)',null,1,0,0,'scifi','прицел кокпит'],
  ['sm-time-flux','Поток (мелкий)',null,4,0,0,'scifi','сталь плазма'],
 
  // 📟 Ретро-электроника 80-х
@@ -382,11 +402,15 @@ const STYLES=[
 
 const TABS=[
  ['all','Все'],
+ ['magic','⚡ Магия'],
+ ['trek','🖖 Звездолёт'],
+ ['galaxy','⚔️ Галактика'],
+ ['space','🌌 Три Тела и Космос'],
  ['oled','✨ OLED 45/55'],
  ['lux','⌚ Механика'],
  ['art','🪨 Материалы'],
  ['games','🎮 Терминалы'],
- ['scifi','🚀 Космос и Sci-Fi'],
+ ['scifi','🎬 Кино и Sci-Fi'],
  ['retro','📟 Ретро 80-х'],
  ['guil','⚙️ Гильоше'],
  ['fav','★ Избранное']
