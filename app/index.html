@@ -250,17 +250,20 @@ dialog p{font-size:13.5px;margin:0 0 12px;color:var(--soft)}
 </div>
 <dialog id="sheet"><p>Нажмите на картинку и держите, затем «Сохранить в Фото».</p><img id="clean" alt="Чистый фон"><button class="dlg-close" id="close">Закрыть</button></dialog>
 <dialog id="packDlg">
-  <h2>Скачать пак разом</h2>
-  <p>На iPhone откроется системное меню «Поделиться» — нажмите <b>«Сохранить N изображений»</b>, чтобы залить все фото сразу в галерею (учитывается выбранная сторона ⇄).</p>
+  <h2>Скачать пак или всю коллекцию</h2>
+  <p>Без ограничений по количеству (учитывается выбранная сторона ⇄). Для всей коллекции удобнее <b>ZIP-архив</b>, для вкладок и избранного — сразу <b>«В Фото»</b>.</p>
   <div class="pack-opts" id="packOpts"></div>
   <div class="pack-status" id="packStatus"></div>
   <div class="pack-actions">
-    <button class="pack-go" id="packShare">В Фото (разом)</button>
-    <button id="packZip">ZIP-архив</button>
+    <button class="pack-go" id="packZip">ZIP-архив</button>
+    <button id="packShare">В Фото (разом)</button>
   </div>
   <div class="pack-tip">
-    <b>Как сохранять сразу в альбом «Watch» на iPhone в 1 тап:</b><br>
-    Откройте приложение <b>Команды</b> → <b>+</b> → добавьте 1 действие <b>«Сохранить в фотоальбом»</b> (выберите альбом <i>Watch</i>) → внизу нажмите <b>ⓘ</b> → включите <b>«На листе “Поделиться”»</b> (принимать: Изображения). После этого ваша команда появится прямо в меню кнопки «В Фото (разом)» — все картинки упадут в нужный альбом за 1 тап!
+    <b>Как добавить ВСЕ 196 фото к себе на iPhone за 15 секунд:</b><br>
+    1. Нажмите <b>«ZIP-архив»</b> → откройте скачанный файл в приложении <b>Файлы</b> → нажмите на него один раз, чтобы распаковать папку.<br>
+    2. Откройте папку → <b>⋯ → Выбрать → Выбрать все</b> → кнопка <b>Поделиться (↑) → Сохранить изображения</b> (или в ваш альбом <i>Watch</i> через Команду).<br>
+    <br>
+    <b>Команда «В альбом Watch» в 1 тап:</b> <b>Команды</b> → <b>+</b> → <b>«Сохранить в фотоальбом»</b> (альбом <i>Watch</i>) → <b>ⓘ</b> → включите <b>«На листе “Поделиться”»</b> (принимать: Изображения).
   </div>
   <button class="dlg-close" id="packClose">Закрыть</button>
 </dialog>
@@ -673,66 +676,116 @@ function makeZip(entries){
  return new Blob([...parts,...cd,new Uint8Array(eocd.buffer)],{type:'application/zip'});
 }
 
-let packChoice='cur';
+let packChoice='all',pendingShare=null,lastZipUrl=null;
+function clearPackCache(){
+ pendingShare=null;
+ if(lastZipUrl){URL.revokeObjectURL(lastZipUrl);lastZipUrl=null}
+}
 function packLists(){
  const favList=STYLES.filter(s=>st.favs.includes(s[0]));
- const curList=filtered().slice(0,24);
+ const curList=filtered();
  const tabLabel=(TABS.find(t=>t[0]===st.tab)||['','Текущая вкладка'])[1];
- return {
-  cur:{label:`Вкладка «${tabLabel}»`,list:curList,slug:st.tab},
-  fav:{label:'★ Все избранные',list:favList.slice(0,24),slug:'favorites'}
- };
+ const out={all:{label:'Вся коллекция (все циферблаты)',list:STYLES,slug:'all'}};
+ if(curList.length&&curList.length<STYLES.length&&st.tab!=='fav'){
+  out.cur={label:`Вкладка «${tabLabel}»`,list:curList,slug:st.tab};
+ }
+ out.fav={label:'★ Все избранные',list:favList,slug:'favorites'};
+ return out;
 }
 function openPackDlg(){
- const pl=packLists();
- if(st.tab==='fav'||(!pl.cur.list.length&&pl.fav.list.length))packChoice='fav';
- else if(packChoice==='fav'&&!pl.fav.list.length)packChoice='cur';
+ clearPackCache();
+ const pl=packLists(),keys=Object.keys(pl);
+ if(st.tab==='fav'&&pl.fav.list.length)packChoice='fav';
+ else if(pl.cur&&st.tab!=='all')packChoice='cur';
+ else packChoice='all';
  const renderOpts=()=>{
-  $('packOpts').innerHTML=['cur','fav'].map(k=>{
+  $('packOpts').innerHTML=keys.map(k=>{
    const o=pl[k],n=o.list.length;
-   return `<button class="pack-opt" data-pk="${k}" aria-pressed="${packChoice===k}" ${n?'':'disabled'}><span>${o.label}</span><small>${n} шт.${n>=24?' (макс. 24)':''}</small></button>`;
+   return `<button class="pack-opt" data-pk="${k}" aria-pressed="${packChoice===k}" ${n?'':'disabled'}><span>${o.label}</span><small>${n} шт.</small></button>`;
   }).join('');
   const n=pl[packChoice].list.length;
-  $('packShare').textContent=n?`В Фото (${n} шт.)`:'Нет выбранных';
+  $('packZip').textContent=n?`ZIP-архив (${n} шт.)`:'ZIP-архив';
+  $('packShare').textContent=n?`В Фото (${n} шт.)`:'В Фото';
   $('packShare').disabled=!n;$('packZip').disabled=!n;
  };
  renderOpts();
  $('packStatus').textContent='';
- $('packOpts').onclick=e=>{const b=e.target.closest('[data-pk]');if(b&&!b.disabled){packChoice=b.dataset.pk;renderOpts()}};
+ $('packOpts').onclick=e=>{
+  const b=e.target.closest('[data-pk]');
+  if(b&&!b.disabled){clearPackCache();packChoice=b.dataset.pk;renderOpts();$('packStatus').textContent=''}
+ };
  $('packDlg').showModal();
+}
+async function fetchPackParallel(list,asZip,folder){
+ const total=list.length,res=new Array(total);
+ let done=0,idx=0;
+ const worker=async()=>{
+  while(idx<total){
+   const i=idx++;
+   const {blob,filename}=await getExportBlobFor(list[i],list[i]===style()?st.color:'',!!st.flip);
+   res[i]=asZip
+    ?{name:`${folder}/${filename}`,data:new Uint8Array(await blob.arrayBuffer())}
+    :new File([blob],filename,{type:'image/jpeg'});
+   done++;
+   $('packStatus').textContent=`Загружено ${done} из ${total}...`;
+  }
+ };
+ await Promise.all(Array.from({length:Math.min(8,total)},worker));
+ return res;
 }
 async function runPack(asZip){
  const pl=packLists()[packChoice],list=pl.list;
  if(!list.length)return;
- $('packShare').disabled=true;$('packZip').disabled=true;
- try{
-  const files=[],zipEntries=[];
-  for(let i=0;i<list.length;i++){
-   $('packStatus').textContent=`Готовим ${i+1} из ${list.length}...`;
-   const {blob,filename}=await getExportBlobFor(list[i],list[i]===style()?st.color:'',!!st.flip);
-   if(asZip)zipEntries.push({name:filename,data:new Uint8Array(await blob.arrayBuffer())});
-   else files.push(new File([blob],filename,{type:'image/jpeg'}));
+ // Fresh-gesture retry for iOS Share Sheet after long download
+ if(!asZip&&pendingShare&&pendingShare.key===packChoice){
+  const files=pendingShare.files;
+  try{
+   await navigator.share({files,title:`Циферблаты Ultra 3 (${files.length})`});
+   $('packStatus').textContent=`Готово (${files.length} фото)! Выберите «Сохранить изображения».`;
+   pendingShare=null;
+  }catch(e){
+   if(e?.name!=='AbortError')$('packStatus').textContent='iOS не пропустила столько фото напрямую — нажмите «ZIP-архив», он скачает все файлы без лимитов.';
   }
+  return;
+ }
+ $('packShare').disabled=true;$('packZip').disabled=true;
+ const folder=`watchfaces-${pl.slug}${st.flip?'-flip':''}`;
+ try{
+  const items=await fetchPackParallel(list,asZip,folder);
   if(asZip){
-   $('packStatus').textContent='Собираем ZIP...';
-   const z=makeZip(zipEntries),a=document.createElement('a');
-   a.href=URL.createObjectURL(z);a.download=`watchfaces-${pl.slug}.zip`;a.click();
-   setTimeout(()=>URL.revokeObjectURL(a.href),6000);
-   $('packStatus').textContent=`Готово: watchfaces-${pl.slug}.zip (${list.length} фото).`;
-  }else if(navigator.canShare&&navigator.canShare({files})){
+   $('packStatus').textContent=`Собираем ZIP (${list.length} фото)...`;
+   const z=makeZip(items);
+   if(lastZipUrl)URL.revokeObjectURL(lastZipUrl);
+   lastZipUrl=URL.createObjectURL(z);
+   const fname=`${folder}.zip`,mb=(z.size/1048576).toFixed(1);
+   const a=document.createElement('a');a.href=lastZipUrl;a.download=fname;a.click();
+   $('packStatus').innerHTML=`Готово: <a href="${lastZipUrl}" download="${fname}" style="color:var(--accent);text-decoration:underline">${fname}</a> (${list.length} фото, ${mb} МБ).`;
+  }else if(navigator.canShare&&navigator.canShare({files:items})){
    $('packStatus').textContent='Открываем меню «Поделиться»...';
-   await navigator.share({files,title:`Циферблаты Ultra 3 (${list.length})`});
-   $('packStatus').textContent='Готово! Нажмите «Сохранить изображения» или вашу команду альбома.';
+   try{
+    await navigator.share({files:items,title:`Циферблаты Ultra 3 (${list.length})`});
+    $('packStatus').textContent='Готово! Нажмите «Сохранить изображения» или вашу команду альбома.';
+   }catch(err){
+    if(err?.name==='NotAllowedError'){
+     pendingShare={key:packChoice,files:items};
+     $('packShare').textContent=`Открыть «Поделиться» (${list.length} шт.)`;
+     $('packStatus').textContent='Фото загружены! Нажмите кнопку «Открыть «Поделиться»» ещё раз (ограничение Safari после долгой загрузки).';
+    }else if(err?.name!=='AbortError'){
+     $('packStatus').textContent='Для такого объёма iOS предпочитает ZIP — нажмите «ZIP-архив», чтобы скачать все файлы разом.';
+    }else $('packStatus').textContent='';
+   }
   }else{
-   $('packStatus').textContent='На этом устройстве пакетная отправка в Фото недоступна — скачиваем ZIP...';
-   const ze=[];for(const f of files)ze.push({name:f.name,data:new Uint8Array(await f.arrayBuffer())});
-   const z=makeZip(ze),a=document.createElement('a');
-   a.href=URL.createObjectURL(z);a.download=`watchfaces-${pl.slug}.zip`;a.click();
-   setTimeout(()=>URL.revokeObjectURL(a.href),6000);
-   $('packStatus').textContent=`Скачан ZIP (${list.length} фото).`;
+   $('packStatus').textContent='Пакетная отправка в Фото недоступна — собираем ZIP...';
+   const ze=[];for(const f of items)ze.push({name:`${folder}/${f.name}`,data:new Uint8Array(await f.arrayBuffer())});
+   const z=makeZip(ze);
+   if(lastZipUrl)URL.revokeObjectURL(lastZipUrl);
+   lastZipUrl=URL.createObjectURL(z);
+   const fname=`${folder}.zip`,mb=(z.size/1048576).toFixed(1);
+   const a=document.createElement('a');a.href=lastZipUrl;a.download=fname;a.click();
+   $('packStatus').innerHTML=`Скачан ZIP: <a href="${lastZipUrl}" download="${fname}" style="color:var(--accent);text-decoration:underline">${fname}</a> (${list.length} фото, ${mb} МБ).`;
   }
  }catch(e){
-  if(e?.name!=='AbortError')$('packStatus').textContent='Не удалось отправить — попробуйте кнопку «ZIP-архив».';
+  if(e?.name!=='AbortError')$('packStatus').textContent='Ошибка при сборке пака — попробуйте ещё раз или выберите «ZIP-архив».';
   else $('packStatus').textContent='';
  }finally{
   $('packShare').disabled=false;$('packZip').disabled=false;
@@ -787,7 +840,7 @@ $('save').addEventListener('click',async()=>{
 });
 $('close').addEventListener('click',()=>$('sheet').close());
 $('packBtn').addEventListener('click',openPackDlg);
-$('packClose').addEventListener('click',()=>$('packDlg').close());
+$('packClose').addEventListener('click',()=>{clearPackCache();$('packDlg').close()});
 $('packShare').addEventListener('click',()=>runPack(false));
 $('packZip').addEventListener('click',()=>runPack(true));
 // Live clock tick every 5s + interactive 3D titanium tilt & sapphire glass glare
